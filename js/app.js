@@ -3,6 +3,11 @@
 const C = window.APP_CONFIG || {}, { profil, lists } = window.TB;
 const sp = (o, p, v) => { const a = p.split("."), k = a.pop(); a.reduce((x, y) => x[y], o)[k] = v; };
 const toAdmin = () => { if (location.hash === "#admin") location.replace("admin.html"); };
+// Galeri: tampilkan foto jika sudah diunggah lewat dashboard; yang belum punya foto tetap memakai kotak warna bawaan.
+const g0 = R.galeri.r, cssu = (u) => String(u).replace(/["'()\\\s]/g, encodeURIComponent);
+R.galeri.r = () => D.galeri.some((x) => /^https?:\/\//.test(x[3] || "")) ? pg("Galeri", "Suasana belajar dan kegiatan di sekolah",
+  `<div class="gal">${D.galeri.map((x) => `<div style="--c1:${x[1]};--c2:${x[2]}${/^https?:\/\//.test(x[3] || "") ? `;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%),url(${cssu(x[3])}) center/cover` : ""}" role="img" aria-label="${esc(x[0])}">${esc(x[0])}</div>`).join("")}</div>${D.galeri.some((x) => !x[3]) ? `<p style="margin-top:14px;color:var(--mut)">Foto asli sekolah akan menggantikan kotak warna ini.</p>` : ""}`) : g0();
+
 async function load() {
   if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return;
   toAdmin(); addEventListener("hashchange", toAdmin);

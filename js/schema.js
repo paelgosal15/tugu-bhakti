@@ -13,6 +13,6 @@ window.TB = {
     { t: "prestasi", p: "prestasi", c: ["tahun", "judul", "keterangan"] },
     { t: "ppdb_syarat", p: "ppdb.syarat", c: ["isi"], s: 1 },
     { t: "ppdb_alur", p: "ppdb.alur", c: ["isi"], s: 1 },
-    { t: "galeri", p: "galeri", c: ["judul", "warna1", "warna2"] }
+    { t: "galeri", p: "galeri", c: ["judul", "warna1", "warna2", "gambar"] }
   ]
 };

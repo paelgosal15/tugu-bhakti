@@ -21,5 +21,8 @@ Jika database belum tersambung, `index.html` tetap tampil dengan data contoh baw
 4. **Unggah** seluruh folder ke Netlify/Vercel/Cloudflare Pages/GitHub Pages. Lokal: `python3 -m http.server 8000`, buka `/admin.html`. Alamat lama `index.html#admin` otomatis diarahkan ke `admin.html`.
 5. **AI (opsional)**: `supabase secrets set ANTHROPIC_API_KEY=sk-ant-...` lalu `supabase functions deploy ask-ai --no-verify-jwt`. Setelah itu isi `CHAT_WEBHOOK` di `js/config.js` dengan `<SUPABASE_URL>/functions/v1/ask-ai`. Kosong = chatbox memakai jawaban otomatis dari data situs.
 
+## Foto galeri
+Di dashboard menu **Galeri**, pilih foto lewat tombol unggah (otomatis diperkecil, disimpan di Supabase Storage bucket `media`). Kotak tanpa foto tetap tampil sebagai kotak warna seperti semula. Jika `schema.sql` sudah pernah dijalankan, jalankan ulang versi ini (data lama tidak hilang).
+
 ## Tabel
-`profil` (1 baris: identitas, sambutan, visi, ketua yayasan, jadwal dan biaya PPDB), `sejarah`, `misi`, `struktur_wakil`, `fasilitas`, `program`, `kegiatan`, `prestasi`, `ppdb_syarat`, `ppdb_alur`, `galeri` (daftar dengan kolom `sort_order`), serta `admins` dan `chat_logs`.
+`profil` (1 baris: identitas, sambutan, visi, ketua yayasan, jadwal dan biaya PPDB), `sejarah`, `misi`, `struktur_wakil`, `fasilitas`, `program`, `kegiatan`, `prestasi`, `ppdb_syarat`, `ppdb_alur`, `galeri` (judul + foto; warna lama jadi cadangan jika foto belum diunggah) (daftar dengan kolom `sort_order`), serta `admins` dan `chat_logs`.

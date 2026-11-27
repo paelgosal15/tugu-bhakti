@@ -22,3 +22,4 @@ header a{color:var(--pri);margin-right:10px}
 .log{border-bottom:1px solid var(--line);padding:10px 0}.log p{margin:4px 0;white-space:pre-wrap}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
 @media(max-width:760px){.row{grid-template-columns:1fr}.side{position:static;max-height:none;grid-template-columns:1fr 1fr}}
+.thumb{max-width:220px;max-height:150px;border-radius:8px;margin:4px 0;object-fit:cover}
