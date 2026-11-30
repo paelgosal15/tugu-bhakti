@@ -1,35 +1,24 @@
-# Website Sekolah Kristen Tugu Bhakti (Supabase)
+# Website Yayasan Pendidikan Kristen Tugu Bhakti (TK, SD, SMP) + Supabase
 
-| File | Untuk | Fungsi |
-|---|---|---|
-| `index.html` | Pengunjung | Hanya melihat isi website dan bertanya ke asisten AI (tombol "Tanya") |
-| `admin.html` | Admin | Mengisi dan mengubah semua data lewat dashboard, tanpa menyentuh database |
+| File | Fungsi |
+|---|---|
+| `index.html` | Situs publik: beranda, profil yayasan, profil lengkap TK / SD / SMP, penerimaan, kontak, dan asisten tanya jawab |
+| `admin.html` | Dashboard admin: pilih Yayasan / TK / SD / SMP, lalu isi semua data tanpa menyentuh database |
+| `supabase/schema.sql` | Tabel, aturan keamanan, penyimpanan foto, dan data identitas awal ketiga sekolah |
+| `supabase/functions/ask-ai` | (Opsional) Asisten AI yang menjawab dari data terbaru di database |
+
+## Struktur data
+Satu tabel `profil` dengan satu baris per unit (`yayasan`, `tk`, `sd`, `smp`), dan tabel daftar (sejarah, misi, struktur, fasilitas, program, kegiatan, prestasi, syarat dan alur PPDB, galeri) yang setiap barisnya punya kolom `unit`.
 
 ## Pasang
-1. **Supabase**: daftar di supabase.com, buat project. Catat Project URL dan anon key (Project Settings > API).
-2. **Database**: SQL Editor > tempel isi `supabase/schema.sql` > Run. Ini membuat tabel, aturan keamanan, tempat simpan foto, dan kerangka bagian (Profil, Sejarah, Visi, Misi, Struktur, Program, Fasilitas, Kegiatan, Prestasi, Penerimaan).
-3. **Akun admin**: Authentication > Users > Add user (isi email dan sandi, centang Auto confirm). Matikan *Allow new users to sign up* di Sign In / Providers > Email. Lalu di SQL Editor:
+1. Buat project di supabase.com. Catat Project URL dan anon/publishable key (Project Settings > API) dan isi ke `js/config.js`. **URL dan kunci harus dari project yang sama dengan tempat `schema.sql` dijalankan.**
+2. SQL Editor > tempel isi `supabase/schema.sql` > Run. Jika sebelumnya memakai skema lama (satu sekolah), data contoh lama dihapus dan diganti struktur per unit.
+3. Authentication > Users > Add user (centang Auto Confirm). Lalu jadikan admin:
    ```sql
    insert into public.admins (user_id) select id from auth.users where email = 'email-anda@contoh.com';
    ```
-4. **Sambungkan**: isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` di `js/config.js`.
-5. **Asisten AI**: 
-   ```bash
-   supabase login && supabase link --project-ref <ref>
-   supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
-   supabase functions deploy ask-ai --no-verify-jwt
-   ```
-   (tanpa CLI: Edge Functions > Create function `ask-ai`, tempel `supabase/functions/ask-ai/index.ts`, tambah secret `ANTHROPIC_API_KEY`).
-6. **Unggah** seluruh folder ke Netlify, Vercel, Cloudflare Pages, atau GitHub Pages. Coba lokal: `python3 -m http.server 8000`. Admin ada di `/admin.html`.
+4. (Opsional) Asisten AI: `supabase secrets set ANTHROPIC_API_KEY=sk-ant-...` lalu `supabase functions deploy ask-ai --no-verify-jwt`. Isi `CHAT_WEBHOOK` di `js/config.js` dengan `https://<ref>.supabase.co/functions/v1/ask-ai`. Kosong = chat menjawab otomatis dari data situs.
+5. Unggah folder ini ke Vercel / Netlify / GitHub Pages. Dashboard ada di `/admin.html`.
 
 ## Memakai dashboard
-Menu di sisi kiri, satu menu untuk satu bagian website. Isi lalu klik **Simpan**.
-- **Profil Sekolah**: nama, jenjang, akreditasi, NPSN, tahun berdiri, deskripsi, foto.
-- **Lokasi**: alamat, petunjuk arah, peta Google Maps (opsional).
-- **Sejarah Singkat**, **Struktur Organisasi**, **Program Pendidikan**, **Fasilitas**, **Kegiatan Sekolah**, **Prestasi**: tambah, ubah, hapus, atur urutan (↑ ↓), dan unggah foto bila ada.
-- **Visi dan Misi**: satu kolom visi dan daftar poin misi.
-- **Penerimaan Peserta Baru**: status, periode, biaya, tautan formulir, dan langkah pendaftaran.
-- **Hubungi Kami**: telepon, WhatsApp, email, jam layanan, media sosial.
-- **Asisten AI** dan **Riwayat Tanya AI**: pengaturan asisten dan pertanyaan pengunjung.
-
-Bagian yang kosong otomatis tidak tampil di website. Jika sebelumnya sudah menjalankan `schema.sql` versi lama, jalankan ulang versi ini; data lama tidak hilang.
+Pilih unit di kolom "Yang diisi", lalu menu: Identitas & Profil, Sejarah, Visi & Misi, Struktur, Fasilitas, Program, Kegiatan, Prestasi, Penerimaan, Galeri. Perubahan tersimpan otomatis. Bagian yang belum diisi tampil sebagai "Informasi ini sedang disiapkan".

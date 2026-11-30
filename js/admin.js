@@ -3,22 +3,25 @@ const C = window.APP_CONFIG, { lists } = window.TB, $ = (s) => document.querySel
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const sb = createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
 // Label tampilan. Akhiran ":a" = kolom teks panjang, ":c" = pilihan warna. Daftar: [judul, ...label kolom]
-const FL = { nama: "Nama sekolah", yayasan: "Yayasan", alamat: "Alamat", telp: "Telepon", email: "Email", jam: "Jam layanan", kepsek: "Kepala sekolah", sambutan: "Sambutan kepala sekolah:a", visi: "Visi:a", ketua: "Ketua Yayasan", ppdb_jadwal: "Jadwal:a", ppdb_biaya: "Biaya:a" };
+const UNITS = window.TB.units;
+const FL = { nama: "Nama (mis. TK Tugu Bhakti)", yayasan: "Naungan (yayasan)", jenjang: "Jenjang", npsn: "NPSN", status: "Status (mis. Swasta)", akreditasi: "Akreditasi (mis. A, B)", npyp: "NPYP", tahun_berdiri: "Tahun berdiri / mulai beroperasi", sk_izin: "Dasar izin (nomor SK)", luas_tanah: "Luas tanah (mis. 500 m²)", alamat: "Alamat:a", telp: "Telepon", email: "Email", website: "Website (https://...)", jam: "Jam layanan", kepsek: "Kepala sekolah", ketua: "Ketua yayasan", sambutan: "Sambutan:a", deskripsi: "Deskripsi / profil singkat:a", visi: "Visi:a", ppdb_jadwal: "Jadwal pendaftaran:a", ppdb_biaya: "Biaya:a" };
 const LB = { sejarah: ["Tonggak sejarah", "Tahun", "Keterangan:a"], misi: ["Misi", "Isi misi:a"], struktur_wakil: ["Wakil kepala sekolah & staf", "Jabatan", "Nama"], fasilitas: ["Daftar fasilitas", "Nama fasilitas", "Deskripsi:a"], program: ["Daftar program", "Nama program", "Deskripsi:a"], kegiatan: ["Daftar kegiatan", "Judul", "Deskripsi:a", "Waktu (mis. Juli 2026)"], prestasi: ["Daftar prestasi", "Tahun", "Prestasi", "Keterangan:a"], ppdb_syarat: ["Persyaratan", "Syarat"], ppdb_alur: ["Alur pendaftaran", "Langkah:a"], galeri: ["Foto galeri", "Judul", null, null, "Foto:i"] };
-const MENU = [
-  { id: "umum", t: "Identitas & Sambutan", f: ["nama", "yayasan", "alamat", "telp", "email", "jam", "kepsek", "sambutan"] },
-  { id: "sejarah", t: "Sejarah", L: ["sejarah"] },
-  { id: "visi", t: "Visi & Misi", f: ["visi"], L: ["misi"] },
-  { id: "struktur", t: "Struktur Organisasi", f: ["ketua"], L: ["struktur_wakil"] },
-  { id: "fasilitas", t: "Fasilitas", L: ["fasilitas"] },
-  { id: "program", t: "Program Pendidikan", L: ["program"] },
-  { id: "kegiatan", t: "Kegiatan", L: ["kegiatan"] },
-  { id: "prestasi", t: "Prestasi", L: ["prestasi"] },
-  { id: "ppdb", t: "Penerimaan (PPDB)", f: ["ppdb_jadwal", "ppdb_biaya"], L: ["ppdb_syarat", "ppdb_alur"] },
-  { id: "galeri", t: "Galeri", L: ["galeri"] },
+const YAY = ["nama", "deskripsi", "alamat", "telp", "email", "website", "jam", "ketua", "sambutan", "visi"];
+const UNI = ["nama", "jenjang", "npsn", "status", "akreditasi", "yayasan", "npyp", "tahun_berdiri", "sk_izin", "luas_tanah", "alamat", "telp", "email", "website", "jam", "deskripsi"];
+const MENU = [   // u: 1 = hanya untuk unit sekolah (TK/SD/SMP)
+  { id: "umum", t: "Identitas & Profil", f: (u) => (u === "yayasan" ? YAY : UNI) },
+  { id: "sejarah", t: "Sejarah", L: ["sejarah"], u: 1 },
+  { id: "visi", t: "Visi & Misi", f: ["visi"], L: ["misi"], u: 1 },
+  { id: "struktur", t: "Struktur Organisasi", f: ["kepsek"], L: ["struktur_wakil"], u: 1 },
+  { id: "fasilitas", t: "Fasilitas", L: ["fasilitas"], u: 1 },
+  { id: "program", t: "Program Pendidikan", L: ["program"], u: 1 },
+  { id: "kegiatan", t: "Kegiatan", L: ["kegiatan"], u: 1 },
+  { id: "prestasi", t: "Prestasi", L: ["prestasi"], u: 1 },
+  { id: "ppdb", t: "Penerimaan (PPDB)", f: ["ppdb_jadwal", "ppdb_biaya"], L: ["ppdb_syarat", "ppdb_alur"], u: 1 },
+  { id: "galeri", t: "Galeri", L: ["galeri"], u: 1 },
   { id: "log", t: "Riwayat Tanya AI" },
 ];
-let cur = "umum", P = {}, R = {};
+let cur = "umum", unit = "yayasan", P = {}, R = {};
 const toast = (t) => { const e = $("#toast"); e.textContent = t; e.className = "on"; setTimeout(() => (e.className = ""), 1600); };
 const must = (r) => { if (r.error) { alert("Gagal: " + r.error.message); throw r.error; } return r; };
 const fld = (l, v, at, col) => { if (!l) return ""; const [n, t] = l.split(":");
@@ -35,22 +38,25 @@ async function enter() {
 }
 $("#lf").onsubmit = async (e) => {
   e.preventDefault(); $("#le").textContent = "";
-  const { error } = await sb.auth.signInWithPassword({ email: $("#em").value, password: $("#pw").value });
-  if (error) $("#le").textContent = "Email atau kata sandi salah."; else enter();
+  const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+  if (error) $("#le").textContent = /invalid login/i.test(error.message) ? "Email atau kata sandi salah." : "Gagal masuk: " + error.message; else enter();
 };
 $("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
 // ---------- Halaman ----------
 async function go(id) {
-  cur = id; const m = MENU.find((x) => x.id === id);
-  $("#side").innerHTML = MENU.map((x) => `<button data-m="${x.id}" class="${x.id === id ? "on" : ""}">${x.t}</button>`).join("");
-  if (id === "log") return viewLog();
-  P = must(await sb.from("profil").select("*").eq("id", 1)).data[0] || {};
-  let h = `<h2>${m.t}</h2><p class="muted">Perubahan tersimpan otomatis dan langsung tampil di website.</p>`;
-  if (m.f) h += `<div class="card">${m.f.map((k) => fld(FL[k], P[k], `data-col="${k}"`)).join("")}</div>`;
+  const ms = MENU.filter((x) => unit !== "yayasan" || !x.u), m = ms.find((x) => x.id === id) || ms[0]; cur = m.id;
+  $("#side").innerHTML = `<label>Yang diisi<select id="un">${UNITS.map(([k, n]) => `<option value="${k}"${k === unit ? " selected" : ""}>${n}</option>`).join("")}</select></label>` + ms.map((x) => `<button data-m="${x.id}" class="${x.id === cur ? "on" : ""}">${x.t}</button>`).join("");
+  if (cur === "log") return viewLog();
+  let r = must(await sb.from("profil").select("*").eq("unit", unit)).data[0];
+  if (!r) { must(await sb.from("profil").insert({ unit })); r = {}; }
+  P = r;
+  const f = typeof m.f === "function" ? m.f(unit) : m.f, un = UNITS.find((x) => x[0] === unit)[1];
+  let h = `<h2>${m.t} · ${un}</h2><p class="muted">Perubahan tersimpan otomatis dan langsung tampil di website.</p>`;
+  if (f) h += `<div class="card">${f.map((k) => fld(FL[k], P[k], `data-col="${k}"`)).join("")}</div>`;
   for (const t of m.L || []) {
     const [jd, ...cl] = LB[t], L = lists.find((x) => x.t === t);
-    R[t] = must(await sb.from(t).select("*").order("sort_order").order("id")).data;
+    R[t] = must(await sb.from(t).select("*").eq("unit", unit).order("sort_order").order("id")).data;
     h += `<h3>${jd} (${R[t].length})</h3>` + R[t].map((r) => `<div class="card" data-t="${t}" data-id="${r.id}">${L.c.map((c, i) => fld(cl[i], r[c], `data-col="${c}"`, c)).join("")}<div class="acts"><button class="b" data-a="up">↑ Naik</button><button class="b" data-a="dn">↓ Turun</button><button class="b d" data-a="del">Hapus</button></div></div>`).join("") + `<button class="b p" data-a="add" data-t="${t}">+ Tambah</button>`;
   }
   $("#view").innerHTML = h;
@@ -62,6 +68,7 @@ async function viewLog() {
 
 // ---------- Aksi ----------
 $("#side").onclick = (e) => e.target.dataset.m && go(e.target.dataset.m);
+$("#side").onchange = (e) => { if (e.target.id === "un") { unit = e.target.value; go(cur); } };
 // Perkecil foto (maks 1600px, JPEG) sebelum diunggah agar ringan
 const shrink = (f) => new Promise((ok) => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); c.toBlob((b) => ok(b || f), "image/jpeg", 0.85); }; im.onerror = () => ok(f); im.src = URL.createObjectURL(f); });
 async function upload(f) {
@@ -73,7 +80,7 @@ $("#view").onchange = async (e) => {   // simpan otomatis saat kolom selesai diu
   if (t.dataset.up) { if (!f) return; const c = t.closest("[data-id]"); must(await sb.from(c.dataset.t).update({ [t.dataset.up]: await upload(f) }).eq("id", +c.dataset.id)); toast("Foto tersimpan"); return go(cur); }
   const col = t.dataset.col; if (!col) return;
   const card = t.closest("[data-id]");
-  must(card ? await sb.from(card.dataset.t).update({ [col]: t.value }).eq("id", +card.dataset.id) : await sb.from("profil").update({ [col]: t.value }).eq("id", 1));
+  must(card ? await sb.from(card.dataset.t).update({ [col]: t.value }).eq("id", +card.dataset.id) : await sb.from("profil").update({ [col]: t.value }).eq("unit", unit));
   toast("Tersimpan");
 };
 $("#view").onclick = async (e) => {
@@ -81,7 +88,7 @@ $("#view").onclick = async (e) => {
   const a = b.dataset.a, card = b.closest("[data-id]"), t = card?.dataset.t || b.dataset.t;
   if (a === "ldel") { must(await sb.from("chat_logs").delete().eq("id", +b.closest("[data-l]").dataset.l)); return viewLog(); }
   if (a === "add") {
-    const L = lists.find((x) => x.t === t), r = R[t], row = { sort_order: (r.length ? Math.max(...r.map((x) => x.sort_order)) : 0) + 1 };
+    const L = lists.find((x) => x.t === t), r = R[t], row = { unit, sort_order: (r.length ? Math.max(...r.map((x) => x.sort_order)) : 0) + 1 };
     L.c.forEach((c, i) => (row[c] = c.startsWith("warna") ? ["#274690", "#14213d"][i - 1] : ""));
     must(await sb.from(t).insert(row)); await go(cur);
     const x = [...$("#view").querySelectorAll(`[data-t="${t}"]`)].pop(); x?.querySelector("input,textarea")?.focus(); return;

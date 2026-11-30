@@ -1,25 +1,15 @@
-// Memuat data dari database ke objek D milik index.html, lalu menggambar ulang halaman.
-// Jika database belum tersambung, index.html tetap tampil dengan data bawaannya.
-const C = window.APP_CONFIG || {}, { profil, lists } = window.TB;
-const sp = (o, p, v) => { const a = p.split("."), k = a.pop(); a.reduce((x, y) => x[y], o)[k] = v; };
-const toAdmin = () => { if (location.hash === "#admin") location.replace("admin.html"); };
-// Galeri: tampilkan foto jika sudah diunggah lewat dashboard; yang belum punya foto tetap memakai kotak warna bawaan.
-const g0 = R.galeri.r, cssu = (u) => String(u).replace(/["'()\\\s]/g, encodeURIComponent);
-R.galeri.r = () => D.galeri.some((x) => /^https?:\/\//.test(x[3] || "")) ? pg("Galeri", "Suasana belajar dan kegiatan di sekolah",
-  `<div class="gal">${D.galeri.map((x) => `<div style="--c1:${x[1]};--c2:${x[2]}${/^https?:\/\//.test(x[3] || "") ? `;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%),url(${cssu(x[3])}) center/cover` : ""}" role="img" aria-label="${esc(x[0])}">${esc(x[0])}</div>`).join("")}</div>${D.galeri.some((x) => !x[3]) ? `<p style="margin-top:14px;color:var(--mut)">Foto asli sekolah akan menggantikan kotak warna ini.</p>` : ""}`) : g0();
-
+// Memuat data dari Supabase ke objek U milik index.html (per unit: yayasan, tk, sd, smp), lalu menggambar ulang halaman.
+const C = window.APP_CONFIG || {}, { lists } = window.TB;
 async function load() {
-  if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return;
-  toAdmin(); addEventListener("hashchange", toAdmin);
+  if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY || /GANTI-DENGAN/.test(C.SUPABASE_URL)) { NOTE = "Pratinjau: situs belum tersambung ke database. Isi js/config.js dulu."; READY = true; return; }
   const get = (t) => fetch(`${C.SUPABASE_URL}/rest/v1/${t}`, { headers: { apikey: C.SUPABASE_ANON_KEY } })
-    .then((r) => { if (!r.ok) throw new Error(t + " " + r.status); return r.json(); });
+    .then((r) => { if (!r.ok) throw new Error(t.split("?")[0] + " " + r.status); return r.json(); });
   try {
-    const [p, ...ls] = await Promise.all([get("profil?select=*&id=eq.1"), ...lists.map((l) => get(`${l.t}?select=*&order=sort_order,id`))]);
-    if (!p[0]) throw new Error("tabel profil masih kosong");
-    Object.entries(profil).forEach(([c, path]) => sp(D, path, p[0][c] ?? ""));
-    D.struktur.kepsek = D.kepsek;
-    lists.forEach((l, i) => sp(D, l.p, ls[i].map((r) => (l.s ? r[l.c[0]] : l.c.map((c) => r[c])))));
-    const y = scrollY; go(); scrollTo(0, y);
-  } catch (e) { console.warn("Data dari database belum bisa dimuat, memakai data bawaan di index.html.", e); }
+    const [p, ...ls] = await Promise.all([get("profil?select=*"), ...lists.map((l) => get(`${l.t}?select=*&order=sort_order,id`))]);
+    p.forEach((r) => { if (U[r.unit]) Object.assign(U[r.unit], r); });
+    lists.forEach((l, i) => ls[i].forEach((r) => { if (U[r.unit]) (U[r.unit][l.t] = U[r.unit][l.t] || []).push(r); }));
+    if (!p.length) NOTE = "Data profil di database masih kosong. Jalankan supabase/schema.sql.";
+  } catch (e) { NOTE = "Data belum bisa dimuat dari database. Pastikan schema.sql sudah dijalankan di project yang sama dengan js/config.js."; console.warn(e); }
+  READY = true;
 }
-load();
+load().then(go);

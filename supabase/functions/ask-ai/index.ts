@@ -21,21 +21,27 @@ Deno.serve(async (req) => {
     if (!key) return json({ error: "ANTHROPIC_API_KEY belum diatur." }, 500);
 
     const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const [p, ...ls] = await Promise.all([sb.from("profil").select("*").eq("id", 1).single(), ...LISTS.map(([t]) => sb.from(t).select("*").order("sort_order"))]);
+    const [p, ...ls] = await Promise.all([sb.from("profil").select("*"), ...LISTS.map(([t]) => sb.from(t).select("*").order("sort_order"))]);
     const err = p.error || ls.find((x) => x.error)?.error;
     if (err) throw new Error(err.message);
-    const s = p.data as Record<string, string>;
-    const lines = [["Nama sekolah", s.nama], ["Yayasan", s.yayasan], ["Alamat", s.alamat], ["Telepon", s.telp], ["Email", s.email], ["Jam layanan", s.jam], ["Kepala sekolah", s.kepsek],
-      ["Ketua yayasan", s.ketua], ["Sambutan", s.sambutan], ["Visi", s.visi], ["Jadwal pendaftaran", s.ppdb_jadwal], ["Biaya pendaftaran", s.ppdb_biaya]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-    LISTS.forEach(([, title, cols], i) => {
-      const rows = ls[i].data!.map((r: any) => cols.map((c) => r[c]).filter(Boolean).join(" | ")).filter(Boolean);
-      if (rows.length) lines.push(`\n## ${title}`, ...rows.map((r: string) => "- " + r));
-    });
+    const FIELDS: [string, string][] = [["jenjang", "Jenjang"], ["status", "Status"], ["npsn", "NPSN"], ["akreditasi", "Akreditasi"], ["yayasan", "Naungan"], ["npyp", "NPYP"], ["tahun_berdiri", "Berdiri / beroperasi sejak"], ["sk_izin", "Dasar izin"], ["luas_tanah", "Luas tanah"],
+      ["alamat", "Alamat"], ["telp", "Telepon"], ["email", "Email"], ["website", "Website"], ["jam", "Jam layanan"], ["kepsek", "Kepala sekolah"], ["ketua", "Ketua yayasan"], ["sambutan", "Sambutan"], ["deskripsi", "Profil"], ["visi", "Visi"], ["ppdb_jadwal", "Jadwal pendaftaran"], ["ppdb_biaya", "Biaya pendaftaran"]];
+    const rows = p.data as Record<string, string>[], lines: string[] = [];
+    for (const u of ["yayasan", "tk", "sd", "smp"]) {
+      const s = rows.find((r) => r.unit === u);
+      if (!s) continue;
+      lines.push(`\n# ${s.nama || u}`, ...FIELDS.filter(([k]) => s[k]).map(([k, l]) => `${l}: ${s[k]}`));
+      LISTS.forEach(([t, title, cols], i) => {
+        const rs = ls[i].data!.filter((r: any) => r.unit === u).map((r: any) => cols.map((c) => r[c]).filter(Boolean).join(" | ")).filter(Boolean);
+        if (rs.length) lines.push(`## ${title}`, ...rs.map((r: string) => "- " + r));
+      });
+    }
 
-    const system = `Kamu asisten ramah di website ${s.nama}. Jawab pertanyaan pengunjung (biasanya calon orang tua murid) hanya berdasarkan informasi di bawah.
+    const system = `Kamu asisten ramah di website Yayasan Pendidikan Kristen Tugu Bhakti, yang menaungi TK Tugu Bhakti, SD Tugu Bhakti, dan SMP Tugu Bhakti. Jawab pertanyaan pengunjung (biasanya calon orang tua murid) hanya berdasarkan informasi di bawah.
 - Bahasa Indonesia yang ramah, jelas, singkat, tanpa format markdown berat.
-- Jika informasinya tidak ada, katakan belum tersedia di website dan arahkan ke tata usaha (telepon/email di bawah). Jangan mengarang angka, tanggal, biaya, atau nama.
-=== INFORMASI SEKOLAH ===\n${lines.join("\n")}\n=== AKHIR ===`;
+- Sebut nama unit (TK/SD/SMP) dalam jawaban. Jika pengunjung tidak menyebut jenjang dan jawabannya berbeda per jenjang, jawab untuk ketiganya atau tanyakan jenjang yang dimaksud.
+- Jika informasinya tidak ada, katakan belum tersedia di website dan arahkan ke kontak unit terkait (telepon/email di bawah). Jangan mengarang angka, tanggal, biaya, atau nama.
+=== INFORMASI ===${lines.join("\n")}\n=== AKHIR ===`;
 
     const msgs = (Array.isArray(b.history) ? b.history : []).slice(-6)
       .filter((m: any) => ["user", "assistant"].includes(m?.role) && typeof m.content === "string" && m.content.trim())

@@ -98,6 +98,17 @@ input[type=color]{padding:2px;height:42px;width:90px;cursor:pointer}
 .tb{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px;align-items:center}
 .tb .btn{margin:0}
 @media(prefers-color-scheme:dark){.sm.d{color:#ff8f80;border-color:#ff8f80}}
+.em{color:var(--mut);font-style:italic;margin:0 0 1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:5px 13px;text-decoration:none;color:var(--ink);font:500 .88rem Figtree,sans-serif;background:var(--surf)}
+.chips a:hover{background:var(--soft)}
+section[data-s]{padding-top:34px;scroll-margin-top:84px}
+section[data-s] h3{margin-top:1em}
+a.uc{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--sun);border-radius:14px;padding:20px;background:var(--surf)}
+a.uc:hover{background:var(--soft)}a.uc h3{margin:0 0 .3em}
+.map{width:100%;height:300px;border:0;border-radius:12px;margin:12px 0 4px;background:var(--soft)}
+.bn{background:var(--soft);border-left:4px solid var(--sun);padding:12px 16px;margin:16px 0;border-radius:6px}
+@media(max-width:1099px){nav ul ul{display:none!important}}
 </style>
 </head>
 <body>
@@ -107,162 +118,124 @@ input[type=color]{padding:2px;height:42px;width:90px;cursor:pointer}
 <nav id="nv" aria-label="Menu utama"><ul id="nl"></ul></nav>
 </div></header>
 <main id="m"></main>
-<footer><div class="wrap"><div id="fl"></div><p>© 2026 Yayasan Pendidikan Kristen Tugu Bhakti. Data pada situs ini masih contoh dan perlu diganti dengan data resmi sekolah.</p></div></footer>
+<footer><div class="wrap"><div id="fl"></div><p>© 2026 Yayasan Pendidikan Kristen Tugu Bhakti. Data identitas sekolah mengacu pada data Kemendikdasmen dan diperbarui oleh pengelola situs.</p></div></footer>
 <script src="js/config.js"></script>
+<script src="js/schema.js"></script>
 <script>
-// ====== DATA SEKOLAH — ganti isi di bawah ini dengan data resmi ======
-const D={
- nama:"Sekolah Kristen Tugu Bhakti",yayasan:"Yayasan Pendidikan Kristen Tugu Bhakti",
- alamat:"Jl. Tugu Raya No. 12, Koja, Jakarta Utara 14260",telp:"(021) 555-0123",email:"info@tugubhakti.sch.id",jam:"Senin–Jumat, 07.00–15.00",
- sambutan:"Selamat datang di situs Sekolah Kristen Tugu Bhakti. Kami ingin Bapak/Ibu mengenal sekolah kami lebih dulu, mulai dari sejarah, visi dan misi, fasilitas, sampai kegiatan sehari-hari anak-anak, sebelum memutuskan datang langsung. Kami percaya pendidikan yang baik tumbuh dari kasih, disiplin, dan kerja sama antara sekolah dan keluarga.",
- kepsek:"Ibu Margaretha Simanjuntak, S.Pd.",
- sejarah:[["1985","Yayasan Pendidikan Kristen Tugu Bhakti berdiri dengan tujuan menyediakan pendidikan yang berlandaskan iman Kristen bagi anak-anak di lingkungan sekitar."],["1987","Sekolah mulai menerima peserta didik angkatan pertama dengan dua ruang kelas."],["2005","Sekolah membangun gedung baru yang memuat perpustakaan dan ruang ibadah."],["2015","Sekolah membuka laboratorium komputer dan memperbarui lapangan olahraga."],["Sekarang","Sekolah terus mengembangkan program pembelajaran dan kegiatan peserta didik."]],
- visi:"Menjadi sekolah yang membentuk peserta didik beriman, berkarakter, cerdas, dan melayani sesama.",
- misi:["Menanamkan nilai iman Kristen dalam kehidupan sekolah sehari-hari.","Menyelenggarakan pembelajaran yang bermutu dan sesuai kebutuhan peserta didik.","Membangun karakter jujur, disiplin, dan bertanggung jawab.","Mengembangkan minat dan bakat melalui kegiatan di luar kelas.","Bekerja sama dengan orang tua dan masyarakat."],
- struktur:{ketua:"Bapak Daniel Hutapea, M.Th.",kepsek:"Ibu Margaretha Simanjuntak, S.Pd.",wakil:[["Wakil Kepala Sekolah Bidang Kurikulum","Bapak Yohanes Sitorus, S.Pd."],["Wakil Kepala Sekolah Bidang Kesiswaan","Ibu Ruth Manurung, S.Pd."],["Kepala Tata Usaha","Ibu Esther Tampubolon, S.E."]]},
- fasilitas:[["Ruang kelas","Ruang belajar yang tertata untuk kegiatan belajar mengajar."],["Perpustakaan","Koleksi buku bacaan dan buku pelajaran untuk peserta didik dan guru."],["Laboratorium komputer","Tempat belajar teknologi informasi."],["Ruang ibadah","Tempat kebaktian dan kegiatan rohani sekolah."],["Lapangan olahraga","Area untuk pelajaran olahraga dan upacara."],["Unit kesehatan sekolah","Pertolongan pertama bagi peserta didik yang kurang sehat."]],
- program:[["Pembelajaran kelas","Kurikulum yang berlaku, disampaikan oleh guru dengan metode yang disesuaikan jenjang."],["Pendidikan agama Kristen","Pelajaran agama, ibadah bersama, dan pembinaan rohani."],["Pembentukan karakter","Pembiasaan disiplin, kejujuran, dan kepedulian di lingkungan sekolah."],["Ekstrakurikuler","Pilihan kegiatan sesuai minat, misalnya musik, olahraga, dan pramuka."]],
- kegiatan:[["Ibadah pembukaan tahun ajaran","Seluruh warga sekolah berdoa bersama untuk memulai tahun ajaran baru.","Juli 2026"],["Perayaan Natal sekolah","Pentas drama dan paduan suara peserta didik bersama orang tua.","Desember 2026"],["Pekan olahraga sekolah","Lomba antarkelas untuk melatih sportivitas.","Oktober 2026"],["Kunjungan belajar","Peserta didik belajar langsung di luar sekolah.","September 2026"],["Pertemuan orang tua dan guru","Penyampaian perkembangan belajar dan diskusi dengan wali kelas.","Agustus 2026"],["Retret rohani kelas 6","Dua hari kegiatan renungan dan kebersamaan sebelum ujian akhir.","November 2026"],["Bakti sosial","Peserta didik dan guru membagikan paket sembako kepada warga sekitar.","Mei 2026"]],
- prestasi:[["2026","Juara 1 Lomba Paduan Suara Antarsekolah Kristen","Tingkat kota, diraih tim paduan suara kelas 4–6"],["2026","Juara 2 Olimpiade Matematika","Tingkat kecamatan, diraih Samuel Pangaribuan (kelas 6)"],["2025","Juara 3 Lomba Menggambar","Tingkat kota, diraih Grace Nainggolan (kelas 3)"],["2025","Juara 1 Futsal Antarsekolah","Tingkat kecamatan, tim putra kelas 5–6"],["2024","Juara Harapan 1 Lomba Pidato Bahasa Inggris","Tingkat kota, diraih Jonathan Silalahi (kelas 6)"]],
- ppdb:{syarat:["Mengisi formulir pendaftaran di sekolah","Fotokopi akta kelahiran dan kartu keluarga","Pas foto terbaru","Rapor atau surat keterangan dari sekolah asal (jika ada)"],alur:["Hubungi sekolah atau datang langsung untuk mendapat informasi","Lengkapi berkas pendaftaran di sekolah","Ikuti tes atau wawancara sesuai jadwal","Terima pengumuman dan lakukan daftar ulang"],jadwal:"Gelombang 1: 1 Desember 2026 – 28 Februari 2027. Gelombang 2: 1 Maret – 31 Mei 2027. Tahun ajaran baru dimulai Juli 2027.",biaya:"Uang pangkal Rp5.000.000 dan uang sekolah Rp750.000 per bulan (angka contoh). Hubungi tata usaha untuk rincian dan keringanan."},
- galeri:[["Ibadah pagi","#274690","#14213d"],["Kelas","#2f7d5b","#14213d"],["Perpustakaan","#a14a76","#274690"],["Olahraga","#d9782d","#8a2f2f"],["Pentas Natal","#8a2f2f","#274690"],["Upacara","#14213d","#2f7d5b"]]
-};
-// Data tersimpan dari dashboard admin (jika ada) menimpa data bawaan di atas
-const SK="tb_data_v1",D0=JSON.stringify(D);
-try{const sv0=JSON.parse(localStorage.getItem(SK)||"null");if(sv0&&sv0.nama)Object.assign(D,sv0)}catch(e){}
-// =====================================================================
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ph=(t,s)=>`<div class="ph"><div class="wrap"><h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.2em">${t}</h1><p>${s}</p></div></div>`;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const UK=["tk","sd","smp"],UN={tk:"TK Tugu Bhakti",sd:"SD Tugu Bhakti",smp:"SMP Tugu Bhakti"};
+const U={yayasan:{},tk:{},sd:{},smp:{}};   // diisi oleh js/app.js dari database
+let READY=false,NOTE="";
+const g=(u,k)=>U[u][k]||[],pr=(u,k)=>U[u][k]||"";
+const nm=u=>pr(u,"nama")||UN[u]||"Yayasan Pendidikan Kristen Tugu Bhakti";
+const para=t=>esc(t).split(/\n+/).filter(Boolean).map(x=>`<p>${x}</p>`).join("");
+const url=u=>/^https?:\/\//.test(u||"")?esc(u):"";
+const cssu=u=>String(u).replace(/["'()\\\s]/g,encodeURIComponent);
+const EM=`<p class="em">Informasi ini sedang disiapkan.</p>`;
+const ph=(t,s)=>`<div class="ph"><div class="wrap"><h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.2em">${esc(t)}</h1><p>${esc(s)}</p></div></div>`;
 const pg=(t,s,b)=>ph(t,s)+`<div class="wrap">${b}</div>`;
 const obelisk=`<svg viewBox="0 0 300 340" role="img" aria-label="Tugu dan matahari terbit"><circle cx="190" cy="120" r="90" fill="#f0b429"/><path d="M150 40l22 40v220h-44V80z" fill="#274690"/><path d="M150 40l22 40h-44z" fill="#9db8ff"/><rect x="95" y="300" width="110" height="14" fill="#274690"/><rect x="75" y="314" width="150" height="14" fill="#1b3270"/></svg>`;
-const R={
-beranda:{t:"Beranda",r:()=>`<div class="hero"><div class="in"><div><h1>Belajar dengan iman, tumbuh dengan karakter.</h1><p>${esc(D.nama)} di bawah ${esc(D.yayasan)}. Kenali sekolah kami dari rumah, lalu datang kalau sudah yakin.</p><a class="btn" href="#ppdb">Lihat info penerimaan</a><a class="btn o" href="#profil">Kenali sekolah</a></div>${obelisk}</div></div>
-<div class="wrap"><div class="two"><div><h2>Sambutan Kepala Sekolah</h2><p>${esc(D.sambutan)}</p><p><b>${esc(D.kepsek)}</b><br><span style="color:var(--mut)">Kepala Sekolah</span></p></div><div><h2>Cari informasi</h2><div class="grid" style="grid-template-columns:1fr 1fr">${[["fasilitas","Fasilitas"],["program","Program pendidikan"],["kegiatan","Kegiatan terbaru"],["prestasi","Prestasi"],["galeri","Galeri"],["kontak","Hubungi kami"]].map(x=>`<a class="it" href="#${x[0]}" style="text-decoration:none;color:var(--ink)"><b>${x[1]}</b></a>`).join("")}</div></div></div></div>`},
-profil:{t:"Profil Sekolah",r:()=>pg("Profil Sekolah","Identitas sekolah",`<div class="grid">${[["Nama sekolah",D.nama],["Yayasan",D.yayasan],["Alamat",D.alamat],["Telepon",D.telp],["Email",D.email],["Jam layanan",D.jam]].map(x=>`<div class="it"><small style="color:var(--mut)">${x[0]}</small><p style="color:var(--ink);font-weight:700">${esc(x[1])}</p></div>`).join("")}</div>`)},
-sejarah:{t:"Sejarah",r:()=>pg("Sejarah Sekolah","Perjalanan sekolah dari awal berdiri",D.sejarah.map(x=>`<div class="row"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join(""))},
-visi:{t:"Visi dan Misi",r:()=>pg("Visi dan Misi","Arah dan tujuan sekolah",`<h2>Visi</h2><p style="font-size:1.25rem">${esc(D.visi)}</p><h2 style="margin-top:1.4em">Misi</h2><ol class="m">${D.misi.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`)},
-struktur:{t:"Struktur Organisasi",r:()=>{const s=D.struktur,n=(a,b)=>`<div class="n"><b>${esc(a)}</b><small>${esc(b)}</small></div>`;return pg("Struktur Organisasi","Siapa yang mengelola sekolah",`<div class="org">${n("Ketua Yayasan",s.ketua)}<div class="l"></div>${n("Kepala Sekolah",s.kepsek)}<div class="l"></div><div class="r">${s.wakil.map(w=>n(w[0],w[1])).join("")}</div><div class="l"></div>${n("Dewan Guru","Guru kelas dan guru mata pelajaran")}</div>`)}},
-fasilitas:{t:"Fasilitas",r:()=>pg("Fasilitas","Sarana dan prasarana sekolah",`<div class="grid">${D.fasilitas.map(x=>`<div class="it"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("")}</div>`)},
-program:{t:"Program Pendidikan",r:()=>pg("Program Pendidikan","Apa yang dipelajari dan dikerjakan peserta didik",`<div class="grid">${D.program.map(x=>`<div class="it"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("")}</div>`)},
-kegiatan:{t:"Kegiatan",r:()=>pg("Kegiatan Sekolah","Cari kegiatan berdasarkan judul atau isi",`<label for="q">Cari kegiatan</label><input id="q" type="search" placeholder="Contoh: Natal"><div id="kl"></div>`),b:()=>{const f=()=>{const q=$("#q").value.trim().toLowerCase(),a=D.kegiatan.filter(x=>(x[0]+x[1]).toLowerCase().includes(q));$("#kl").innerHTML=a.length?a.map(x=>`<div class="row"><b style="font-size:.95rem">${esc(x[2])}</b><div><h3 style="margin:0 0 .2em">${esc(x[0])}</h3><p>${esc(x[1])}</p></div></div>`).join(""):`<p style="margin-top:16px">Tidak ada kegiatan dengan kata “${esc(q)}”. Coba kata lain.</p>`};$("#q").oninput=f;f()}},
-prestasi:{t:"Prestasi",r:()=>pg("Prestasi","Capaian peserta didik dan sekolah",D.prestasi.map(x=>`<div class="row"><b>${esc(x[0])}</b><div><h3 style="margin:0">${esc(x[1])}</h3><p>${esc(x[2])}</p></div></div>`).join(""))},
-ppdb:{t:"Penerimaan Peserta Didik",r:()=>pg("Penerimaan Peserta Didik Baru","Informasi untuk calon orang tua atau wali murid",`<div class="two"><div><h2>Persyaratan</h2><ol class="m">${D.ppdb.syarat.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><h2>Jadwal</h2><p>${esc(D.ppdb.jadwal)}</p><h2>Biaya</h2><p>${esc(D.ppdb.biaya)}</p></div><div><h2>Alur pendaftaran</h2><ol class="m">${D.ppdb.alur.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p style="color:var(--mut)">Pendaftaran dilakukan langsung di sekolah. Situs ini hanya memberi informasi.</p><a class="btn" href="#kontak">Tanya ke sekolah</a></div></div>`)},
-galeri:{t:"Galeri",r:()=>pg("Galeri","Suasana belajar dan kegiatan di sekolah",`<div class="gal">${D.galeri.map(x=>`<div style="--c1:${x[1]};--c2:${x[2]}" role="img" aria-label="${esc(x[0])}">${esc(x[0])}</div>`).join("")}</div><p style="margin-top:14px;color:var(--mut)">Foto asli sekolah akan menggantikan kotak warna ini.</p>`)},
-kontak:{t:"Kontak",r:()=>pg("Hubungi Kami","Kirim pertanyaan atau datang ke sekolah",`<div class="two"><div><h2>Alamat sekolah</h2><p>${esc(D.nama)}<br>${esc(D.alamat)}</p><p>Telepon: ${esc(D.telp)}<br>Email: ${esc(D.email)}<br>Jam layanan: ${esc(D.jam)}</p></div><div><h2>Kirim pesan</h2><form id="f" novalidate><label for="n">Nama</label><input id="n" autocomplete="name"><div class="err" id="en"></div><label for="e">Email</label><input id="e" type="email" autocomplete="email"><div class="err" id="ee"></div><label for="p">Pesan</label><textarea id="p" rows="4"></textarea><div class="err" id="ep"></div><button class="btn" type="submit">Kirim pesan</button></form><div id="res"></div></div></div>`),b:()=>{$("#f").onsubmit=ev=>{ev.preventDefault();const n=$("#n").value.trim(),e=$("#e").value.trim(),p=$("#p").value.trim();$("#en").textContent=n?"":"Isi nama Anda.";$("#ee").textContent=/^\S+@\S+\.\S+$/.test(e)?"":"Isi email yang valid, misalnya nama@email.com.";$("#ep").textContent=p?"":"Tulis pesan Anda.";if(!n||!/^\S+@\S+\.\S+$/.test(e)||!p)return;$("#res").innerHTML=`<div class="ok" role="status">Pesan siap dikirim. Aplikasi email Anda akan terbuka; tekan kirim di sana untuk menyelesaikan.</div>`;location.href=`mailto:${D.email}?subject=${encodeURIComponent("Pertanyaan dari "+n)}&body=${encodeURIComponent(p+"\n\n"+n+" ("+e+")")}`}}}
+
+// ---------- Bagian-bagian halaman unit ----------
+const FACT=[["NPSN","npsn"],["Jenjang","jenjang"],["Status","status"],["Akreditasi","akreditasi"],["Naungan","yayasan"],["NPYP","npyp"],["Berdiri","tahun_berdiri"],["Dasar izin","sk_izin"],["Luas tanah","luas_tanah"]];
+const facts=u=>FACT.filter(f=>pr(u,f[1])).map(f=>[f[0],pr(u,f[1])]);
+const fcard=a=>`<div class="grid">${a.map(x=>`<div class="it"><small style="color:var(--mut)">${x[0]}</small><p style="color:var(--ink);font-weight:700">${esc(x[1])}</p></div>`).join("")}</div>`;
+const ol=a=>`<ol class="m">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+const ppdb=u=>{const j=pr(u,"ppdb_jadwal"),b=pr(u,"ppdb_biaya"),s=g(u,"ppdb_syarat"),a=g(u,"ppdb_alur");if(!j&&!b&&!s.length&&!a.length)return"";
+ return `<div class="two"><div>${s.length?`<h3>Persyaratan</h3>${ol(s.map(x=>x.isi))}`:""}${j?`<h3>Jadwal</h3>${para(j)}`:""}${b?`<h3>Biaya</h3>${para(b)}`:""}</div><div>${a.length?`<h3>Alur pendaftaran</h3>${ol(a.map(x=>x.isi))}`:""}</div></div>`};
+const contact=u=>{const rows=[["Alamat","alamat"],["Telepon","telp"],["Email","email"],["Jam layanan","jam"]].filter(r=>pr(u,r[1])).map(r=>`<p><b>${r[0]}:</b> ${r[1]==="email"?`<a href="mailto:${esc(pr(u,"email"))}">${esc(pr(u,"email"))}</a>`:esc(pr(u,r[1]))}</p>`).join(""),w=url(pr(u,"website")),a=pr(u,"alamat");
+ return (rows||EM)+(w?`<p><a href="${w}" target="_blank" rel="noopener">Website sekolah</a></p>`:"")+(a?`<iframe class="map" title="Peta ${esc(nm(u))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(nm(u)+", "+a)}&output=embed"></iframe><p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nm(u)+", "+a)}" target="_blank" rel="noopener">Buka di Google Maps</a></p>`:"")};
+const S={
+ profil:u=>{const d=pr(u,"deskripsi"),f=facts(u);return (d?para(d):"")+(f.length?fcard(f):"")||EM},
+ sejarah:u=>g(u,"sejarah").map(x=>`<div class="row"><b>${esc(x.tahun)}</b><p>${esc(x.keterangan)}</p></div>`).join("")||EM,
+ visi:u=>{const v=pr(u,"visi"),m=g(u,"misi");return (v?`<h3>Visi</h3><p style="font-size:1.2rem">${esc(v)}</p>`:"")+(m.length?`<h3>Misi</h3>${ol(m.map(x=>x.isi))}`:"")||EM},
+ struktur:u=>{const n=(a,b)=>`<div class="n"><b>${esc(a)}</b><small>${esc(b)}</small></div>`,k=pr(u,"kepsek"),w=g(u,"struktur_wakil");if(!k&&!w.length)return EM;
+  return `<div class="org">${k?n("Kepala Sekolah",k):""}${k&&w.length?'<div class="l"></div>':""}${w.length?`<div class="r">${w.map(x=>n(x.jabatan,x.nama)).join("")}</div>`:""}</div>`},
+ fasilitas:u=>g(u,"fasilitas").length?`<div class="grid">${g(u,"fasilitas").map(x=>`<div class="it"><h3>${esc(x.nama)}</h3><p>${esc(x.deskripsi)}</p></div>`).join("")}</div>`:EM,
+ program:u=>g(u,"program").length?`<div class="grid">${g(u,"program").map(x=>`<div class="it"><h3>${esc(x.nama)}</h3><p>${esc(x.deskripsi)}</p></div>`).join("")}</div>`:EM,
+ kegiatan:u=>g(u,"kegiatan").map(x=>`<div class="row"><b style="font-size:.95rem">${esc(x.waktu)}</b><div><h3 style="margin:0 0 .2em">${esc(x.judul)}</h3><p>${esc(x.deskripsi)}</p></div></div>`).join("")||EM,
+ prestasi:u=>g(u,"prestasi").map(x=>`<div class="row"><b>${esc(x.tahun)}</b><div><h3 style="margin:0">${esc(x.judul)}</h3><p>${esc(x.keterangan)}</p></div></div>`).join("")||EM,
+ ppdb:u=>ppdb(u)||EM,
+ galeri:u=>g(u,"galeri").length?`<div class="gal">${g(u,"galeri").map(x=>`<div style="--c1:${esc(x.warna1)};--c2:${esc(x.warna2)}${url(x.gambar)?`;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%),url(${cssu(x.gambar)}) center/cover`:""}" role="img" aria-label="${esc(x.judul)}">${esc(x.judul)}</div>`).join("")}</div>`:EM,
+ kontak:contact
 };
-// =====================================================================
-// CHATBOX  — jawaban otomatis dari data D. Isi CHAT_WEBHOOK (mis. webhook n8n) agar dijawab AI sungguhan.
-// Webhook menerima POST JSON {sessionId, chatInput, message, history, context, systemPrompt}
-// dan membalas JSON {output} / {reply} / {text}. Jangan taruh API key AI langsung di file ini.
+const SEC=[["profil","Profil"],["sejarah","Sejarah"],["visi","Visi dan Misi"],["struktur","Struktur Organisasi"],["fasilitas","Fasilitas"],["program","Program Pendidikan"],["kegiatan","Kegiatan"],["prestasi","Prestasi"],["ppdb","Penerimaan Peserta Didik"],["galeri","Galeri"],["kontak","Kontak dan Lokasi"]];
+const unitPage=u=>ph(nm(u),[pr(u,"jenjang"),pr(u,"status")].filter(Boolean).join(" · ")||"Unit pendidikan Yayasan Pendidikan Kristen Tugu Bhakti")+`<div class="wrap"><div class="chips">${SEC.map(s=>`<a href="#${u}/${s[0]}">${s[1]}</a>`).join("")}</div>${SEC.map(s=>`<section data-s="${s[0]}"><h2>${s[1]}</h2>${S[s[0]](u)}</section>`).join("")}</div>`;
+const unitCards=()=>`<div class="grid">${UK.map(u=>`<a class="uc" href="#${u}"><h3>${esc(nm(u))}</h3><p style="margin:0;color:var(--mut)">${esc([pr(u,"jenjang"),pr(u,"akreditasi")?"Akreditasi "+pr(u,"akreditasi"):""].filter(Boolean).join(" · "))}</p><p style="margin:.5em 0 .6em">${esc(pr(u,"alamat"))}</p><b style="color:var(--pri)">Lihat profil →</b></a>`).join("")}</div>`;
+
+// ---------- Halaman ----------
+const R={
+beranda:{t:"Beranda",r:()=>`<div class="hero"><div class="in"><div><h1>Belajar dengan iman, tumbuh dengan karakter.</h1><p>${esc(nm("yayasan"))} menaungi tiga jenjang pendidikan: TK, SD, dan SMP Tugu Bhakti. Kenali sekolahnya dari rumah, lalu datang kalau sudah yakin.</p><a class="btn" href="#ppdb">Info penerimaan</a><a class="btn o" href="#yayasan">Kenali yayasan</a></div>${obelisk}</div></div>
+<div class="wrap"><h2>Jenjang pendidikan</h2>${unitCards()}${pr("yayasan","sambutan")?`<h2 style="margin-top:1.6em">Sambutan</h2>${para(pr("yayasan","sambutan"))}${pr("yayasan","ketua")?`<p><b>${esc(pr("yayasan","ketua"))}</b><br><span style="color:var(--mut)">Ketua Yayasan</span></p>`:""}`:""}</div>`},
+yayasan:{t:"Yayasan",r:()=>pg(nm("yayasan"),"Penyelenggara TK, SD, dan SMP Tugu Bhakti",`${S.profil("yayasan")}${pr("yayasan","visi")?`<h2 style="margin-top:1.4em">Visi</h2><p style="font-size:1.2rem">${esc(pr("yayasan","visi"))}</p>`:""}${pr("yayasan","ketua")?`<p style="margin-top:1em"><b>Ketua Yayasan:</b> ${esc(pr("yayasan","ketua"))}</p>`:""}${pr("yayasan","alamat")||pr("yayasan","telp")||pr("yayasan","email")?`<h2 style="margin-top:1.4em">Kontak yayasan</h2>${contact("yayasan")}`:""}<h2 style="margin-top:1.6em">Unit pendidikan</h2>${unitCards()}`)},
+ppdb:{t:"Penerimaan",r:()=>pg("Penerimaan Peserta Didik Baru","Informasi pendaftaran untuk TK, SD, dan SMP",UK.map(u=>`<section style="margin-bottom:1.6em"><h2>${esc(nm(u))}</h2>${ppdb(u)||EM}<p><a href="#${u}">Lihat profil ${esc(nm(u))}</a></p></section>`).join("")+`<p style="color:var(--mut)">Pendaftaran dilakukan langsung di sekolah. Situs ini hanya memberi informasi.</p>`)},
+kontak:{t:"Kontak",r:()=>pg("Hubungi Kami","Alamat dan kontak setiap unit",["yayasan",...UK].filter(u=>u!=="yayasan"||pr(u,"alamat")||pr(u,"telp")||pr(u,"email")).map(u=>`<section style="margin-bottom:1.6em"><h2>${esc(nm(u))}</h2>${contact(u)}</section>`).join(""))}
+};
+UK.forEach(u=>R[u]={t:UN[u],r:()=>unitPage(u)});
+const drawNav=()=>{const sub=u=>`<ul>${SEC.map(s=>`<li><a href="#${u}/${s[0]}">${s[1]}</a></li>`).join("")}</ul>`;
+ $("#nl").innerHTML=`<li><a href="#beranda" data-k="beranda">Beranda</a></li><li><a href="#yayasan" data-k="yayasan">Yayasan</a></li>`+UK.map(u=>`<li><a href="#${u}" data-k="${u}">${esc(nm(u).replace(" Tugu Bhakti",""))} ▾</a>${sub(u)}</li>`).join("")+`<li><a href="#ppdb" data-k="ppdb">Penerimaan</a></li><li><a href="#kontak" data-k="kontak">Kontak</a></li>`;
+ $("#fl").innerHTML=[["beranda","Beranda"],["yayasan","Yayasan"],...UK.map(u=>[u,nm(u)]),["ppdb","Penerimaan"],["kontak","Kontak"]].map(x=>`<a href="#${x[0]}">${esc(x[1])}</a>`).join("")};
+$("#mb").onclick=()=>{const o=$("#nv").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
+function go(){const [a,b]=location.hash.slice(1).split("/"),k=R[a]?a:"beranda";drawNav();
+ $("#m").innerHTML=(NOTE?`<div class="wrap"><div class="bn">${esc(NOTE)}</div></div>`:"")+(READY?R[k].r():`<div class="wrap"><p class="em" style="margin-top:30px">Memuat data…</p></div>`);
+ document.title=(k==="beranda"?"":(UK.includes(k)?nm(k):R[k].t)+" · ")+"Yayasan Pendidikan Kristen Tugu Bhakti";
+ document.querySelectorAll("#nl a[data-k]").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
+ $("#nv").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");
+ const t=b&&document.querySelector(`[data-s="${CSS.escape(b)}"]`);t?t.scrollIntoView():scrollTo(0,0)}
+addEventListener("hashchange",go);go();
+
+// ---------- Chatbox: jawaban otomatis dari data situs; isi CHAT_WEBHOOK di js/config.js untuk jawaban AI ----------
 const CHAT_WEBHOOK=(window.APP_CONFIG||{}).CHAT_WEBHOOK||"";
-const STOP=new Set("yang dengan untuk apa apakah bagaimana kapan dimana adalah sekolah tentang info informasi mau tanya saya kami bisa ada dari pada dan atau kegiatan prestasi fasilitas program tolong dong sih nya ini itu berapa siapa".split(" "));
-const tok=s=>String(s).toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>3&&!STOP.has(w));
-const bl=a=>a.map(x=>"• "+x).join("\n");
-const hit=(a,q,f,n=5)=>{const t=tok(q),m=t.length?a.filter(x=>{const s=f(x).toLowerCase();return t.some(w=>s.includes(w))}):[];return(m.length?m:a).slice(0,n)};
-const kb=()=>[].concat(
- [{t:"Alamat: "+D.alamat+". Telepon "+D.telp+". Email "+D.email+". Jam layanan "+D.jam+".",k:"kontak"},{t:D.sambutan,k:"beranda"},{t:"Visi: "+D.visi,k:"visi"},{t:"Misi:\n"+bl(D.misi),k:"visi"},
- {t:"Ketua Yayasan "+D.struktur.ketua+". Kepala Sekolah "+D.kepsek+". "+D.struktur.wakil.map(w=>w[0]+": "+w[1]).join(". ")+".",k:"struktur"},
- {t:"Jadwal pendaftaran: "+D.ppdb.jadwal,k:"ppdb"},{t:"Biaya: "+D.ppdb.biaya,k:"ppdb"},{t:"Persyaratan:\n"+bl(D.ppdb.syarat),k:"ppdb"},{t:"Alur pendaftaran:\n"+bl(D.ppdb.alur),k:"ppdb"}],
- D.sejarah.map(x=>({t:x[0]+": "+x[1],k:"sejarah"})),D.fasilitas.map(x=>({t:x[0]+": "+x[1],k:"fasilitas"})),D.program.map(x=>({t:x[0]+": "+x[1],k:"program"})),
- D.kegiatan.map(x=>({t:x[0]+" ("+x[2]+"): "+x[1],k:"kegiatan"})),D.prestasi.map(x=>({t:x[0]+" – "+x[1]+". "+x[2],k:"prestasi"})));
-function local(q){
- const s=q.toLowerCase(),T=(t,k)=>({t,k});
- if(/\b(halo|hai|hi|selamat (pagi|siang|sore|malam)|assalam)/.test(s)&&s.length<30)return T("Halo! Saya bisa membantu seputar "+D.nama+": pendaftaran, biaya, alamat, fasilitas, dan kegiatan. Apa yang ingin Bapak/Ibu ketahui?");
- if(/terima kasih|makasih|thanks/.test(s))return T("Sama-sama. Kalau ada pertanyaan lain, silakan tulis di sini.");
- if(/biaya|uang pangkal|spp|bayar|keringanan|mahal/.test(s))return T(D.ppdb.biaya,"ppdb");
- if(/syarat|berkas|dokumen/.test(s))return T("Persyaratan pendaftaran:\n"+bl(D.ppdb.syarat),"ppdb");
- if(/alur|prosedur|langkah|cara (daftar|mendaftar)/.test(s))return T("Alur pendaftaran:\n"+D.ppdb.alur.map((x,i)=>(i+1)+". "+x).join("\n"),"ppdb");
- if(/jadwal|gelombang|daftar|pendaftaran|ppdb|penerimaan/.test(s))return T(D.ppdb.jadwal+"\n\nPendaftaran dilakukan langsung di sekolah.","ppdb");
- if(/\bjam\b|layanan|tutup|\bbuka\b/.test(s))return T("Jam layanan: "+D.jam+".","kontak");
- if(/alamat|lokasi|letak|dimana|di mana|maps|rute/.test(s))return T(D.nama+"\n"+D.alamat,"kontak");
- if(/telp|telepon|nomor|hubungi|kontak|email|whatsapp|\bwa\b/.test(s))return T("Telepon: "+D.telp+"\nEmail: "+D.email+"\nJam layanan: "+D.jam,"kontak");
- if(/visi|misi/.test(s))return T("Visi:\n"+D.visi+"\n\nMisi:\n"+bl(D.misi),"visi");
- if(/sejarah|berdiri|didirikan|sejak/.test(s))return T(D.sejarah.map(x=>x[0]+": "+x[1]).join("\n"),"sejarah");
- if(/kepala sekolah|kepsek|ketua|yayasan|struktur|wakil|pimpinan/.test(s))return T("Ketua Yayasan: "+D.struktur.ketua+"\nKepala Sekolah: "+D.kepsek+"\n"+D.struktur.wakil.map(w=>w[0]+": "+w[1]).join("\n"),"struktur");
- if(/prestasi|juara|lomba|olimpiade|menang/.test(s))return T(bl(hit(D.prestasi,q,x=>x.join(" ")).map(x=>x[0]+" – "+x[1]+" ("+x[2]+")")),"prestasi");
- if(/kegiatan|acara|agenda|natal|retret|bakti|kunjungan|ibadah/.test(s))return T(bl(hit(D.kegiatan,q,x=>x.join(" ")).map(x=>x[0]+" ("+x[2]+"): "+x[1])),"kegiatan");
- if(/fasilitas|sarana|prasarana|perpustakaan|laboratorium|\blab\b|ruang|lapangan|kesehatan/.test(s))return T(bl(hit(D.fasilitas,q,x=>x.join(" ")).map(x=>x[0]+": "+x[1])),"fasilitas");
- if(/program|kurikulum|ekskul|ekstrakurikuler|pelajaran|belajar|agama|karakter/.test(s))return T(bl(hit(D.program,q,x=>x.join(" ")).map(x=>x[0]+": "+x[1])),"program");
- const t=tok(q);let best=null,bs=0;kb().forEach(c=>{const l=c.t.toLowerCase(),n=t.filter(w=>l.includes(w)).length;if(n>bs){bs=n;best=c}});
- if(best)return T(best.t,best.k);
- return T("Maaf, saya belum menemukan jawabannya di data situs. Silakan hubungi tata usaha:\nTelepon "+D.telp+"\nEmail "+D.email+"\n("+D.jam+")","kontak");
-}
+const bl=a=>a.map(x=>"• "+x).join("\n"),nl=a=>a.map((x,i)=>(i+1)+". "+x).join("\n");
+const LS=(u,k,f)=>{const a=g(u,k).map(f);return a.length?bl(a):""};
+const rowTxt=x=>Object.entries(x).filter(([k,v])=>v&&!["id","unit","sort_order","warna1","warna2","gambar"].includes(k)).map(e=>e[1]).join(" | ");
+const ctx=()=>["yayasan",...UK].map(u=>{const o=[nm(u)];facts(u).forEach(f=>o.push(f[0]+": "+f[1]));["alamat","telp","email","website","jam","kepsek","ketua","sambutan","deskripsi","visi","ppdb_jadwal","ppdb_biaya"].forEach(k=>pr(u,k)&&o.push(k+": "+pr(u,k)));
+ ["sejarah","misi","struktur_wakil","fasilitas","program","kegiatan","prestasi","ppdb_syarat","ppdb_alur"].forEach(k=>g(u,k).length&&o.push(k+":\n"+LS(u,k,rowTxt)));return o.join("\n")}).join("\n\n");
+const uq=q=>{const s=q.toLowerCase(),r=[];if(/\btk\b|taman kanak|paud/.test(s))r.push("tk");if(/\bsd\b|sekolah dasar/.test(s))r.push("sd");if(/\bsmp\b|menengah pertama/.test(s))r.push("smp");return r.length?r:/yayasan/.test(s)?["yayasan"]:UK};
+const IN=[
+ [/biaya|uang pangkal|spp|bayar|keringanan/,"ppdb",u=>pr(u,"ppdb_biaya")],
+ [/syarat|berkas|dokumen/,"ppdb",u=>LS(u,"ppdb_syarat",x=>x.isi)],
+ [/alur|prosedur|langkah|cara (daftar|mendaftar)/,"ppdb",u=>g(u,"ppdb_alur").length?nl(g(u,"ppdb_alur").map(x=>x.isi)):""],
+ [/jadwal|gelombang|pendaftaran|mendaftar|ppdb|penerimaan/,"ppdb",u=>pr(u,"ppdb_jadwal")],
+ [/\bjam\b|layanan|\bbuka\b|tutup/,"kontak",u=>pr(u,"jam")],
+ [/alamat|lokasi|letak|dimana|di mana|maps|rute/,"kontak",u=>pr(u,"alamat")],
+ [/telp|telepon|nomor|hubungi|kontak|email|whatsapp|\bwa\b|website/,"kontak",u=>[pr(u,"telp")&&"Telepon: "+pr(u,"telp"),pr(u,"email")&&"Email: "+pr(u,"email"),pr(u,"website")&&"Website: "+pr(u,"website")].filter(Boolean).join("\n")],
+ [/visi|misi/,"visi",u=>[pr(u,"visi")&&"Visi: "+pr(u,"visi"),g(u,"misi").length&&"Misi:\n"+LS(u,"misi",x=>x.isi)].filter(Boolean).join("\n")],
+ [/sejarah|berdiri|didirikan|sejak|izin/,"sejarah",u=>[pr(u,"tahun_berdiri")&&"Berdiri/beroperasi sejak "+pr(u,"tahun_berdiri"),pr(u,"sk_izin"),LS(u,"sejarah",x=>x.tahun+": "+x.keterangan)].filter(Boolean).join("\n")],
+ [/kepala sekolah|kepsek|struktur|wakil|pimpinan|ketua/,"struktur",u=>[pr(u,"ketua")&&"Ketua yayasan: "+pr(u,"ketua"),pr(u,"kepsek")&&"Kepala sekolah: "+pr(u,"kepsek"),LS(u,"struktur_wakil",x=>x.jabatan+": "+x.nama)].filter(Boolean).join("\n")],
+ [/npsn|akreditasi|status|naungan|yayasan|luas|jenjang|npyp/,"profil",u=>facts(u).map(x=>x[0]+": "+x[1]).join("\n")],
+ [/prestasi|juara|lomba/,"prestasi",u=>LS(u,"prestasi",x=>x.tahun+" – "+x.judul+" ("+x.keterangan+")")],
+ [/kegiatan|acara|agenda/,"kegiatan",u=>LS(u,"kegiatan",x=>x.judul+" ("+x.waktu+"): "+x.deskripsi)],
+ [/fasilitas|sarana|prasarana|perpustakaan|laboratorium|\blab\b|ruang|lapangan/,"fasilitas",u=>LS(u,"fasilitas",x=>x.nama+": "+x.deskripsi)],
+ [/program|kurikulum|ekskul|ekstrakurikuler|pelajaran/,"program",u=>LS(u,"program",x=>x.nama+": "+x.deskripsi)]
+];
+const cTxt=us=>us.map(u=>[pr(u,"telp")&&"Telepon "+pr(u,"telp"),pr(u,"email")&&"Email "+pr(u,"email")].filter(Boolean).join(", ")&&nm(u)+": "+[pr(u,"telp")&&"Telepon "+pr(u,"telp"),pr(u,"email")&&"Email "+pr(u,"email")].filter(Boolean).join(", ")).filter(x=>/:\s*\S/.test(x)).join("\n");
+function local(q){const s=q.toLowerCase();
+ if(/^(halo|hai|hi|selamat (pagi|siang|sore|malam)|assalam)/.test(s)&&s.length<30)return{t:"Halo! Saya bisa membantu seputar TK, SD, dan SMP Tugu Bhakti: pendaftaran, biaya, alamat, fasilitas, dan kegiatan. Apa yang ingin Bapak/Ibu ketahui?"};
+ if(/terima kasih|makasih|thanks/.test(s))return{t:"Sama-sama. Kalau ada pertanyaan lain, silakan tulis di sini."};
+ const us=uq(q);
+ for(const [re,k,f] of IN){if(!re.test(s))continue;
+  const o=us.map(u=>{const t=f(u);return t?(us.length>1?nm(u)+":\n":"")+t:""}).filter(Boolean);
+  if(o.length)return{t:o.join("\n\n"),h:us.length===1&&us[0]!=="yayasan"?"#"+us[0]+"/"+k:(k==="ppdb"||k==="kontak"?"#"+k:"#beranda")};
+  return{t:"Informasi itu belum diisi di situs untuk "+us.map(nm).join(", ")+". Silakan hubungi sekolah langsung."+(cTxt(us)?"\n"+cTxt(us):""),h:"#kontak"}}
+ return{t:"Maaf, saya belum menemukan jawabannya di data situs. Silakan hubungi sekolah langsung."+(cTxt(us)?"\n"+cTxt(us):""),h:"#kontak"}}
 (function(){
  document.body.insertAdjacentHTML("beforeend",`<button id="cb" aria-label="Buka asisten tanya jawab" aria-expanded="false" aria-controls="cw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></button><section id="cw" role="dialog" aria-label="Asisten Tugu Bhakti"><div class="ch"><div><b>Asisten Tugu Bhakti</b><small>${CHAT_WEBHOOK?"Didukung AI":"Jawaban otomatis dari data situs"}</small></div><button id="cx" aria-label="Tutup">×</button></div><div id="cm" aria-live="polite"></div><div class="qr" id="qr"></div><form id="cf"><input id="ci" placeholder="Tulis pertanyaan…" autocomplete="off" aria-label="Pertanyaan"><button class="btn" type="submit">Kirim</button></form></section>`);
  const cw=$("#cw"),cb=$("#cb"),cm=$("#cm"),H=[],SID="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  const open=o=>{cw.classList.toggle("open",o);cb.setAttribute("aria-expanded",o);if(o)setTimeout(()=>$("#ci").focus(),50)};
- const put=(d,r)=>{d.textContent=r.t;if(r.k&&R[r.k]){const a=document.createElement("a");a.href="#"+r.k;a.textContent="Buka halaman "+R[r.k].t;a.onclick=()=>{if(innerWidth<600)open(false)};d.append(document.createElement("br"),a)}cm.scrollTop=cm.scrollHeight};
+ const put=(d,r)=>{d.textContent=r.t;if(r.h){const a=document.createElement("a");a.href=r.h;a.textContent="Buka halaman terkait";a.onclick=()=>{if(innerWidth<600)open(false)};d.append(document.createElement("br"),a)}cm.scrollTop=cm.scrollHeight};
  const add=(t,w)=>{const d=document.createElement("div");d.className="mg "+w;d.textContent=t;cm.append(d);cm.scrollTop=cm.scrollHeight;return d};
  async function ask(q){add(q,"u");const w=add("Sedang mengetik…","b");let r=null;
-  if(CHAT_WEBHOOK){try{const res=await fetch(CHAT_WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:SID,chatInput:q,message:q,history:H.slice(-8),context:kb().map(c=>c.t).join("\n"),systemPrompt:"Kamu asisten ramah "+D.nama+". Jawab singkat dalam Bahasa Indonesia hanya berdasarkan konteks. Jika tidak ada di konteks, arahkan ke tata usaha."})});const j=await res.json(),x=Array.isArray(j)?j[0]:j,t=x&&(x.output||x.reply||x.text||x.message);if(t)r={t:String(t)}}catch(e){}}
+  if(CHAT_WEBHOOK){try{const res=await fetch(CHAT_WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:SID,chatInput:q,message:q,history:H.slice(-8),context:ctx(),systemPrompt:"Kamu asisten ramah Yayasan Pendidikan Kristen Tugu Bhakti (TK, SD, dan SMP Tugu Bhakti). Jawab singkat dalam Bahasa Indonesia hanya berdasarkan konteks. Jika tidak ada di konteks, arahkan ke kontak sekolah."})});const j=await res.json(),x=Array.isArray(j)?j[0]:j,t=x&&(x.output||x.reply||x.text||x.message);if(t)r={t:String(t)}}catch(e){}}
   if(!r){await new Promise(s=>setTimeout(s,350));r=local(q)}
   put(w,r);H.push({role:"user",content:q},{role:"assistant",content:r.t})}
- add("Halo! Saya asisten "+D.nama+". Tanyakan seputar pendaftaran, biaya, alamat, fasilitas, atau kegiatan.","b");
- ["Biaya pendaftaran","Syarat PPDB","Alamat sekolah","Fasilitas","Kegiatan terdekat"].forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=()=>ask(x);$("#qr").append(b)});
+ add("Halo! Saya asisten Yayasan Tugu Bhakti. Tanyakan seputar TK, SD, atau SMP: pendaftaran, alamat, fasilitas, atau kegiatan.","b");
+ ["Alamat sekolah","Biaya pendaftaran","Syarat pendaftaran","Fasilitas","Kegiatan terdekat"].forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=()=>ask(x);$("#qr").append(b)});
  cb.onclick=()=>open(!cw.classList.contains("open"));$("#cx").onclick=()=>open(false);
  addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
  $("#cf").onsubmit=ev=>{ev.preventDefault();const v=$("#ci").value.trim();if(!v)return;$("#ci").value="";ask(v)};
- const tg=()=>{const a=location.hash==="#admin";cb.style.display=a?"none":"";if(a)open(false)};addEventListener("hashchange",tg);tg();
 })();
-
-// =====================================================================
-// DASHBOARD ADMIN  — buka lewat alamat  index.html#admin
-// Data disimpan di localStorage browser ini (belum ke server). Sandi di bawah hanya pengaman sederhana di sisi browser.
-const ADMIN_PW="admin123";
-const gp=p=>p.split(".").reduce((o,k)=>o[k],D);
-const sp=(p,v)=>{const a=p.split("."),k=a.pop();a.reduce((o,x)=>o[x],D)[k]=v;if(p==="kepsek")D.struktur.kepsek=v};
-const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(D))}catch(e){}const s=$("#st");if(s)s.textContent="Tersimpan "+new Date().toLocaleTimeString("id-ID")};
-const SCH=[
-{id:"umum",t:"Identitas & Sambutan",f:[["nama","Nama sekolah"],["yayasan","Yayasan"],["alamat","Alamat"],["telp","Telepon"],["email","Email"],["jam","Jam layanan"],["kepsek","Kepala sekolah"],["sambutan","Sambutan kepala sekolah","a"]]},
-{id:"sejarah",t:"Sejarah",L:[{p:"sejarah",t:"Tonggak sejarah",c:[["Tahun"],["Keterangan","a"]]}]},
-{id:"visi",t:"Visi & Misi",f:[["visi","Visi","a"]],L:[{p:"misi",t:"Misi",s:1,c:[["Isi misi","a"]]}]},
-{id:"struktur",t:"Struktur Organisasi",f:[["struktur.ketua","Ketua Yayasan"]],L:[{p:"struktur.wakil",t:"Wakil kepala sekolah & staf",c:[["Jabatan"],["Nama"]]}]},
-{id:"fasilitas",t:"Fasilitas",L:[{p:"fasilitas",t:"Daftar fasilitas",c:[["Nama fasilitas"],["Deskripsi","a"]]}]},
-{id:"program",t:"Program Pendidikan",L:[{p:"program",t:"Daftar program",c:[["Nama program"],["Deskripsi","a"]]}]},
-{id:"kegiatan",t:"Kegiatan",L:[{p:"kegiatan",t:"Daftar kegiatan",c:[["Judul"],["Deskripsi","a"],["Waktu (mis. Juli 2026)"]]}]},
-{id:"prestasi",t:"Prestasi",L:[{p:"prestasi",t:"Daftar prestasi",c:[["Tahun"],["Prestasi"],["Keterangan","a"]]}]},
-{id:"ppdb",t:"Penerimaan (PPDB)",f:[["ppdb.jadwal","Jadwal","a"],["ppdb.biaya","Biaya","a"]],L:[{p:"ppdb.syarat",t:"Persyaratan",s:1,c:[["Syarat"]]},{p:"ppdb.alur",t:"Alur pendaftaran",s:1,c:[["Langkah","a"]]}]},
-{id:"galeri",t:"Galeri",L:[{p:"galeri",t:"Kotak galeri",c:[["Judul"],["Warna 1","c"],["Warna 2","c"]]}]}
-];
-let AT="umum";const cur=()=>SCH.find(x=>x.id===AT);
-const fld=(c,v,at,id)=>`<label for="${id}">${c[0]}</label>`+(c[1]==="a"?`<textarea id="${id}" rows="3" ${at}>${esc(v||"")}</textarea>`:c[1]==="c"?`<input id="${id}" type="color" value="${esc(v||"#274690")}" ${at}>`:`<input id="${id}" value="${esc(v||"")}" ${at}>`);
-function ad(){
- $("#at").innerHTML=SCH.map(s=>`<button type="button" class="sm${s.id===AT?" on":""}" data-t="${s.id}">${s.t}</button>`).join("");
- const s=cur();let h=`<h2>${s.t}</h2>`;
- (s.f||[]).forEach(f=>{h+=fld([f[1],f[2]],gp(f[0]),`data-p="${f[0]}"`,"p_"+f[0].replace(".","_"))});
- (s.L||[]).forEach((L,li)=>{const a=gp(L.p);h+=`<h3 style="margin-top:1.4em">${L.t} (${a.length})</h3>`;
-  a.forEach((it,i)=>{const v=L.s?[it]:it;h+=`<div class="rw">`+L.c.map((c,ci)=>fld(c,v[ci],`data-l="${li}" data-i="${i}" data-c="${ci}"`,`l${li}_${i}_${ci}`)).join("")+`<div class="acts"><button type="button" class="sm" data-a="up" data-l="${li}" data-i="${i}" aria-label="Naikkan">↑</button><button type="button" class="sm" data-a="down" data-l="${li}" data-i="${i}" aria-label="Turunkan">↓</button><button type="button" class="sm d" data-a="del" data-l="${li}" data-i="${i}">Hapus</button></div></div>`});
-  h+=`<button type="button" class="btn" data-a="add" data-l="${li}">+ Tambah</button>`});
- $("#ab").innerHTML=h}
-R.admin={t:"Admin",r:()=>sessionStorage.getItem("tb_adm")==="1"?pg("Dashboard Admin","Tambah, ubah, atau hapus isi situs. Perubahan tersimpan otomatis di browser ini.",`<div class="tb"><button class="btn" id="ex" type="button">Ekspor data</button><button class="btn o" id="im" type="button">Impor data</button><input type="file" id="imf" accept=".json" hidden><button class="btn o" id="rs" type="button">Kembalikan ke bawaan</button><button class="btn o" id="pw" type="button">Ubah sandi</button><a class="btn o" href="#beranda">Lihat situs</a><button class="btn o" id="lo" type="button">Keluar</button><span id="st" role="status" style="color:var(--mut)"></span></div><div class="ad"><aside id="at" aria-label="Bagian situs"></aside><section id="ab"></section></div>`):pg("Masuk Admin","Khusus pengelola situs",`<form id="lf" style="max-width:360px"><label for="lp">Kata sandi</label><input id="lp" type="password" autocomplete="current-password"><div class="err" id="le"></div><button class="btn" type="submit">Masuk</button></form>`),
-b:()=>{
- if(sessionStorage.getItem("tb_adm")!=="1"){$("#lf").onsubmit=ev=>{ev.preventDefault();if($("#lp").value===(localStorage.getItem("tb_pw")||ADMIN_PW)){sessionStorage.setItem("tb_adm","1");go()}else $("#le").textContent="Kata sandi salah."};return}
- ad();
- $("#at").onclick=e=>{const b=e.target.closest("[data-t]");if(b){AT=b.dataset.t;ad();scrollTo(0,0)}};
- $("#ab").oninput=e=>{const t=e.target,d=t.dataset;if(d.p!==undefined)sp(d.p,t.value);else if(d.l!==undefined){const L=cur().L[+d.l],a=gp(L.p);if(L.s)a[+d.i]=t.value;else a[+d.i][+d.c]=t.value}sv()};
- $("#ab").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const L=cur().L[+b.dataset.l],a=gp(L.p),i=+b.dataset.i,x=b.dataset.a;
-  if(x==="del"){if(!confirm("Hapus item ini?"))return;a.splice(i,1)}
-  if(x==="up"&&i>0)[a[i-1],a[i]]=[a[i],a[i-1]];
-  if(x==="down"&&i<a.length-1)[a[i+1],a[i]]=[a[i],a[i+1]];
-  if(x==="add")a.push(L.s?"":L.c.map((c,ci)=>c[1]==="c"?(ci===1?"#274690":"#14213d"):""));
-  sv();ad();
-  if(x==="add"){const e2=$("#ab").querySelectorAll(`[data-l="${b.dataset.l}"][data-c="0"]`);const l=e2[e2.length-1];if(l){l.focus();l.scrollIntoView({block:"center"})}}};
- $("#ex").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="data-sekolah.json";a.click()};
- $("#im").onclick=()=>$("#imf").click();
- $("#imf").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.nama||!Array.isArray(o.kegiatan))throw 0;Object.assign(D,o);sv();ad();alert("Data berhasil diimpor.")}catch(x){alert("Berkas tidak valid.")}})};
- $("#rs").onclick=()=>{if(confirm("Semua perubahan akan dihapus dan isi kembali ke data awal. Lanjutkan?")){try{localStorage.removeItem(SK)}catch(e){}Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,JSON.parse(D0));ad()}};
- $("#pw").onclick=()=>{const p=prompt("Kata sandi baru (minimal 6 karakter):");if(p&&p.length>=6){localStorage.setItem("tb_pw",p);alert("Kata sandi diganti.")}else if(p!==null)alert("Terlalu pendek.")};
- $("#lo").onclick=()=>{sessionStorage.removeItem("tb_adm");go()};
-}};
-const NAV=[["beranda"],["Tentang",["profil","sejarah","visi","struktur"]],["fasilitas"],["program"],["kegiatan"],["prestasi"],["ppdb"],["galeri"],["kontak"]];
-const lk=k=>`<a href="#${k}" data-k="${k}">${R[k].t}</a>`;
-$("#nl").innerHTML=NAV.map(x=>x[1]?`<li><button class="t" type="button" aria-haspopup="true">${x[0]} ▾</button><ul>${x[1].map(k=>`<li>${lk(k)}</li>`).join("")}</ul></li>`:`<li>${lk(x[0])}</li>`).join("");
-$("#fl").innerHTML=Object.keys(R).filter(k=>k!=="admin").map(lk).join("");
-$("#mb").onclick=()=>{const o=$("#nv").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
-function go(){let k=location.hash.slice(1);if(!R[k])k="beranda";$("#m").innerHTML=R[k].r();if(R[k].b)R[k].b();document.title=(k==="beranda"?"":R[k].t+" · ")+D.nama;document.querySelectorAll("#nl a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));$("#nv").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");scrollTo(0,0)}
-addEventListener("hashchange",go);go();
 </script>
-<script src="js/schema.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
