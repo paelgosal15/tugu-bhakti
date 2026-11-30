@@ -252,5 +252,10 @@ insert into public.galeri (unit, judul, warna1, warna2, gambar, sort_order) sele
   ('yayasan', 'Upacara', '#14213d', '#2f7d5b', '', 5)) v(unit, judul, warna1, warna2, gambar, sort_order)
 where not exists (select 1 from public.galeri where unit = 'yayasan');
 
+
+-- ========== 6. Visi & Misi hanya di tingkat yayasan: hapus dari TK, SD, SMP ==========
+update public.profil set visi = '' where unit in ('tk','sd','smp');
+delete from public.misi where unit in ('tk','sd','smp');
+
 -- Setelah membuat user di Authentication > Users, jadikan admin (ganti emailnya):
 -- insert into public.admins (user_id) select id from auth.users where email = 'email-anda@contoh.com';

@@ -6,12 +6,12 @@ const sb = createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
 const UNITS = window.TB.units;
 const FL = { nama: "Nama (mis. TK Tugu Bhakti)", yayasan: "Naungan (yayasan)", jenjang: "Jenjang", npsn: "NPSN", status: "Status (mis. Swasta)", akreditasi: "Akreditasi (mis. A, B)", npyp: "NPYP", tahun_berdiri: "Tahun berdiri / mulai beroperasi", sk_izin: "Dasar izin (nomor SK)", luas_tanah: "Luas tanah (mis. 500 m²)", alamat: "Alamat:a", telp: "Telepon", email: "Email", website: "Website (https://...)", jam: "Jam layanan", kepsek: "Kepala sekolah", ketua: "Ketua yayasan", sambutan: "Sambutan:a", deskripsi: "Deskripsi / profil singkat:a", visi: "Visi:a", ppdb_jadwal: "Jadwal pendaftaran:a", ppdb_biaya: "Biaya:a" };
 const LB = { sejarah: ["Tonggak sejarah", "Tahun", "Keterangan:a"], misi: ["Misi", "Isi misi:a"], struktur_wakil: ["Wakil kepala sekolah & staf", "Jabatan", "Nama"], fasilitas: ["Daftar fasilitas", "Nama fasilitas", "Deskripsi:a"], program: ["Daftar program", "Nama program", "Deskripsi:a"], kegiatan: ["Daftar kegiatan", "Judul", "Deskripsi:a", "Waktu (mis. Juli 2026)"], prestasi: ["Daftar prestasi", "Tahun", "Prestasi", "Keterangan:a"], ppdb_syarat: ["Persyaratan", "Syarat"], ppdb_alur: ["Alur pendaftaran", "Langkah:a"], galeri: ["Foto galeri", "Judul", null, null, "Foto:i"] };
-const YAY = ["nama", "deskripsi", "alamat", "telp", "email", "website", "jam", "ketua", "sambutan", "visi"];
+const YAY = ["nama", "deskripsi", "alamat", "telp", "email", "website", "jam", "ketua", "sambutan"];
 const UNI = ["nama", "jenjang", "npsn", "status", "akreditasi", "yayasan", "npyp", "tahun_berdiri", "sk_izin", "luas_tanah", "alamat", "telp", "email", "website", "jam", "deskripsi"];
-const MENU = [   // u: 1 = hanya untuk unit sekolah (TK/SD/SMP)
+const MENU = [   // u: 1 = hanya untuk unit sekolah (TK/SD/SMP); y: 1 = hanya untuk yayasan
   { id: "umum", t: "Identitas & Profil", f: (u) => (u === "yayasan" ? YAY : UNI) },
   { id: "sejarah", t: "Sejarah", L: ["sejarah"], u: 1 },
-  { id: "visi", t: "Visi & Misi", f: ["visi"], L: ["misi"], u: 1 },
+  { id: "visi", t: "Visi & Misi", f: ["visi"], L: ["misi"], y: 1 },
   { id: "struktur", t: "Struktur Organisasi", f: ["kepsek"], L: ["struktur_wakil"], u: 1 },
   { id: "fasilitas", t: "Fasilitas", L: ["fasilitas"], u: 1 },
   { id: "program", t: "Program Pendidikan", L: ["program"], u: 1 },
@@ -45,7 +45,7 @@ $("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
 // ---------- Halaman ----------
 async function go(id) {
-  const ms = MENU.filter((x) => unit !== "yayasan" || !x.u), m = ms.find((x) => x.id === id) || ms[0]; cur = m.id;
+  const ms = MENU.filter((x) => (unit === "yayasan" ? !x.u : !x.y)), m = ms.find((x) => x.id === id) || ms[0]; cur = m.id;
   $("#side").innerHTML = `<label>Yang diisi<select id="un">${UNITS.map(([k, n]) => `<option value="${k}"${k === unit ? " selected" : ""}>${n}</option>`).join("")}</select></label>` + ms.map((x) => `<button data-m="${x.id}" class="${x.id === cur ? "on" : ""}">${x.t}</button>`).join("");
   if (cur === "log") return viewLog();
   let r = must(await sb.from("profil").select("*").eq("unit", unit)).data[0];
